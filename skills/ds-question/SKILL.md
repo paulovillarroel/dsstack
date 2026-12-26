@@ -1,6 +1,7 @@
 ---
 name: ds-question
 description: Turns a vague request about data into a question that can be answered, before any code is written. Pins down the population, the outcome, the comparison, the period and the denominator, and records what the person expects to find. Use at the start of an analysis, when a request is ambiguous ("look at sales", "is it getting worse?"), or when a question sounds causal and the data may only describe.
+license: MIT
 ---
 
 # Question

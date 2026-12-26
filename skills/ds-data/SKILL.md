@@ -1,6 +1,7 @@
 ---
 name: ds-data
 description: Loads data and checks it before anyone trusts it. Covers types, what one row is, duplicated keys, missing values and their codes, impossible ranges, spelling variants, gaps and incomplete periods, each written as a check that fails when it stops being true. Use when loading a CSV, Excel, Parquet or database table for an analysis, when a new version of a file arrives, or when a figure looks odd and the data may be why.
+license: MIT
 ---
 
 # Data

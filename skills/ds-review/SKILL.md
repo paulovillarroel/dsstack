@@ -1,6 +1,7 @@
 ---
 name: ds-review
 description: Reviews a data analysis for the errors that raise no error, such as wrong filters, joins that repeat rows, wrong denominators, dropped missing values, half periods, leakage and overclaiming. Uses a second agent with a clean context, recomputes the main figure another way, and closes with a summary of choices and limits. Use before telling someone a result, when the user asks whether an analysis or a number is right, or to review someone else's notebook, script or query.
+license: MIT
 ---
 
 # Review

@@ -1,6 +1,7 @@
 ---
 name: ds-explore
 description: Cleans, joins, summarizes and plots data without changing its meaning by accident, and brings the person the decision about who is in the analysis. Covers joins that repeat or lose rows, averages of rates, totals that hide opposite groups, outliers and exclusions. Use when merging tables, aggregating, making exploratory plots, handling outliers or missing values, or defining a cohort or sample.
+license: MIT
 ---
 
 # Exploration
@@ -55,7 +56,7 @@ A flow of who is in, with the rows at each step:
 11,655  with a recorded wait (247 without: 201 are from one hospital)
 ```
 
-**The person decides** who is in. Show them the flow, what each exclusion does to the answer, and the alternative. Then back it with a check that tests both sides: who is in, and who is out. In Corral, `corral decide` keeps the decision for later reviews, when the installed version has it.
+**The person decides** who is in. Show them the flow, what each exclusion does to the answer, and the alternative. Then back it with a check that tests both sides: who is in, and who is out. In Corral, `corral decide` keeps the decision for later reviews.
 
 What you notice here was found by looking at this data. Report it as something to confirm.
 

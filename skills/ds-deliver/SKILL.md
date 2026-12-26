@@ -1,6 +1,7 @@
 ---
 name: ds-deliver
 description: Prepares an analysis to leave the session, with a script that goes from the raw data to the result, a rerun from scratch that proves it, a report whose numbers come from the code, and the person's approval tied to the files. Use when the user wants to share, publish, send or present a table, figure, model or report, asks for a reproducible script, or asks whether a result can be repeated.
+license: MIT
 ---
 
 # Delivery

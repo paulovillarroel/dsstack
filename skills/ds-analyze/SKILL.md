@@ -1,6 +1,7 @@
 ---
 name: ds-analyze
 description: Chooses, fits and tests a statistical or predictive model with evidence that it suits the question and the data. Covers assumptions and diagnostics, uncertainty, data leakage, multiple comparisons and sensitivity to reasonable alternatives. Use when comparing groups, running a test, fitting a regression, survival, time series or machine learning model, or judging whether a model's result can be trusted.
+license: MIT
 ---
 
 # Analysis

@@ -1,6 +1,7 @@
 ---
 name: dsstack
 description: Use before opening the data whenever the answer to the user comes out of a dataset, even when they only want a number for a slide, such as an average, a trend, a ranking, a comparison between groups or periods, an effect, a model or a report. An analysis can run without errors and still be wrong, and this skill gives the path that catches it, in six stages (question, data, exploration, analysis, review, delivery), with the decisions that stay with the person. Works in any language, with R, Python or SQL. Not for software features or for data plumbing with no question behind it.
+license: MIT
 ---
 
 # dsstack
