@@ -1,0 +1,10 @@
+{
+  "name": "dsstack",
+  "version": "0.1.0",
+  "description": "Data science skills: from a question to a result someone can defend, in six stages, with the decisions that stay with the person. For R, Python and SQL, with or without Corral.",
+  "author": { "name": "Paulo Villarroel", "url": "https://github.com/paulovillarroel" },
+  "homepage": "https://paulovillarroel.github.io/dsstack/",
+  "repository": "https://github.com/paulovillarroel/dsstack",
+  "license": "MIT",
+  "keywords": ["data-science", "statistics", "r", "python", "sql", "reproducibility"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "dsstack",
+  "description": "A data science stack for coding agents: from a question to a result someone can defend.",
+  "owner": { "name": "Paulo Villarroel", "url": "https://github.com/paulovillarroel" },
+  "plugins": [
+    {
+      "name": "dsstack",
+      "source": "./",
+      "description": "Seven skills for data analysis in R, Python and SQL: question, data, exploration, analysis, review and delivery."
+    }
+  ]
+}
