@@ -54,13 +54,24 @@ Después haz tu pregunta, o llama a la skill por su nombre:
 /dsstack:dsstack ¿Empeoraron este año las esperas en urgencia?
 ```
 
-Para otro agente que lea archivos `SKILL.md`, copia las carpetas de [`skills`](skills) donde las busque.
+### Otros agentes
+
+| Agente | Instalar | Actualizar |
+|---|---|---|
+| Claude Code | la línea de arriba | `claude plugin update dsstack@dsstack` |
+| Antigravity | `agy plugin install https://github.com/paulovillarroel/dsstack` | la misma línea |
+| Gemini CLI | `gemini extensions install https://github.com/paulovillarroel/dsstack` | `gemini extensions update dsstack` |
+| Codex, Cursor, GitHub Copilot, OpenCode y otros | `gh skill install paulovillarroel/dsstack --all --scope user --agent codex` | `gh skill update --all` |
+
+La última fila usa [GitHub CLI](https://cli.github.com), donde `gh skill` está en versión preliminar. Cambia `codex` por `cursor`, `github-copilot`, `opencode` o cualquier agente de `gh skill install --help`. Sin `--scope user`, las skills quedan en el proyecto actual.
+
+Los cambios de cada versión están en el [changelog](CHANGELOG.md), en inglés.
 
 ## Con Corral o sin él
 
-[Corral](https://corral-term.dev) es un entorno de ciencia de datos para la terminal. La persona y el agente comparten la misma sesión de R o Python, con SQL sobre DuckDB. Corral aplica las reglas, guarda el registro de lo que corrió y revisa antes de entregar. Con Corral abierto, las skills trabajan ahí. Sin él, usan el R o Python del proyecto.
+[Corral](https://corral-term.dev) es un entorno de ciencia de datos para la terminal. La persona y el agente comparten la misma sesión de R o Python, con SQL sobre DuckDB. Corral aplica las reglas, guarda el registro de lo que corrió y revisa antes de entregar. Las skills no lo necesitan: usan el R, Python o SQL que ya tienes. Con Corral abierto, trabajan en esa sesión compartida.
 
-El mapa usa comandos de Corral 0.4.12. La excepción es `corral decide`, marcado como «Próxima versión».
+Los comandos del mapa son los de Corral 0.5.0.
 
 El mapa es una sola página, `index.html`, sin nada que compilar. Sus textos están en la constante `TEXT`, en inglés y en español.
 

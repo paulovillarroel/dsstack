@@ -100,6 +100,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #why{max-width:860px;margin:56px auto 0}
 #why h2{font-size:24px;letter-spacing:-.02em;margin:40px 0 12px}
 #why p{margin:0 0 14px}
+#why .ag{margin:0 0 6px;font-size:14px;color:var(--muted)}
 #why pre{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--canvas);color:var(--ink);font:13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 #why ul{margin:0 0 14px;padding-left:20px}#why li{margin:5px 0}
 #why table{width:100%;border-collapse:collapse;margin:22px 0 8px;font-size:15px;line-height:1.4}
@@ -175,6 +176,13 @@ dialog nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
  <p data-t="use2"></p>
  <pre data-t="ask"></pre>
  <p data-t="use3"></p>
+ <p class="ag">Antigravity</p>
+ <pre>agy plugin install https://github.com/paulovillarroel/dsstack</pre>
+ <p class="ag">Gemini CLI</p>
+ <pre>gemini extensions install https://github.com/paulovillarroel/dsstack</pre>
+ <p class="ag" data-t="useGh"></p>
+ <pre>gh skill install paulovillarroel/dsstack --all --scope user --agent codex</pre>
+ <p data-t="use4"></p>
 </section>
 
 </main>
@@ -213,7 +221,7 @@ en:{skill:'Read this stage\'s skill',
 <li><b><a href="https://corral-term.dev">Corral</a></b> is where the work runs: one live session for you and the agent, with rules, a record and a second reviewer. The skills also work without it, with your own R or Python.</li></ul>`,
  useT:'How to use it',use1:'In Claude Code, install the plugin:',use2:'Then ask your question, or call the skill by name:',
  ask:'/dsstack:dsstack Did emergency room waits get worse this year?',
- use3:`For another agent that reads <code>SKILL.md</code> files, copy the folders in <a href="https://github.com/paulovillarroel/dsstack/tree/main/skills">skills</a> to where it looks for them.`,
+ use3:'In other agents:',useGh:'Codex, Cursor, GitHub Copilot, OpenCode and others, with GitHub CLI',use4:'In that last line, change <code>codex</code> to <code>cursor</code>, <code>github-copilot</code> or <code>opencode</code>. The skills use the R, Python or SQL you already have, and Corral is optional.',
  title:'dsstack · Data science with Corral',alt:'Corral\'s mascot, a plush sheepdog',pick:'Language',
  sub:'My data science stack: from a question to an approved result, with an AI agent and <a href="https://corral-term.dev">Corral</a>.',
  back:'The answer opens the next question',baseT:'The base',foot:'Click a card for the details.',code:'Code on GitHub',
@@ -287,10 +295,10 @@ stages:[
   is:'The agent separates typing errors from real extreme cases, and shows you how much they weigh.',
   how:['The result with them and without them.','A proposal, with its alternatives.'],
   rule:'Dropping cases that change the result is your decision.'},
- {id:'population',n:'Who is in?',t:'the population you analyze',w:'P',gate:1,c:'corral decide',tag:'Next version',
+ {id:'population',n:'Who is in?',t:'the population you analyze',w:'P',gate:1,c:'corral decide',
   is:'You decide who the analysis includes and by what criterion. No other choice changes an answer so quietly.',
   ex:'corral decide "adults are 18 and over, the law\'s age"',
-  how:['It is kept in <code>DECISIONS.md</code>, and later reviews read it.','<code>corral decide</code> comes with the version after 0.4.12. Until then, the decision stays as a check in the code.'],
+  how:['It is kept in <code>DECISIONS.md</code>, and later reviews read it.','The agent proposes the line and nothing is written without your yes.'],
   rule:'A wrong filter gives a result that looks right.'}]},
 
 {n:'Analysis',q:'What it answers',out:'a result with evidence',nd:[
@@ -386,7 +394,7 @@ es:{skill:'Leer la skill de esta etapa',
 <li><b><a href="https://corral-term.dev">Corral</a></b> es donde corre el trabajo: una sesión viva para ti y el agente, con reglas, registro y un segundo revisor. Las skills también funcionan sin Corral, con tu propio R o Python.</li></ul>`,
  useT:'Cómo se usa',use1:'En Claude Code, instala el plugin:',use2:'Después haz tu pregunta, o llama a la skill por su nombre:',
  ask:'/dsstack:dsstack ¿Empeoraron este año las esperas en urgencia?',
- use3:`Las skills están en inglés y el agente te responde en tu idioma. Para otro agente que lea archivos <code>SKILL.md</code>, copia las carpetas de <a href="https://github.com/paulovillarroel/dsstack/tree/main/skills">skills</a> donde las busque.`,
+ use3:'En otros agentes:',useGh:'Codex, Cursor, GitHub Copilot, OpenCode y otros, con GitHub CLI',use4:'En esa última línea, cambia <code>codex</code> por <code>cursor</code>, <code>github-copilot</code> u <code>opencode</code>. Las skills usan el R, Python o SQL que ya tienes, y Corral es opcional. Están en inglés y el agente te responde en tu idioma.',
  title:'dsstack · Ciencia de datos con Corral',alt:'La mascota de Corral, un perro pastor de peluche',pick:'Idioma',
  sub:'Mi stack de ciencia de datos: de una pregunta a un resultado aprobado, con un agente de IA y <a href="https://corral-term.dev">Corral</a>.',
  back:'La respuesta abre la siguiente pregunta',baseT:'La base',foot:'Toca una tarjeta para ver el detalle.',code:'Código en GitHub',
@@ -460,10 +468,10 @@ stages:[
   is:'El agente separa los errores de digitación de los casos extremos reales, y te muestra cuánto pesan.',
   how:['El resultado con ellos y sin ellos.','Una propuesta, con sus alternativas.'],
   rule:'Quitar casos que cambian el resultado es una decisión tuya.'},
- {id:'population',n:'¿Quiénes entran?',t:'la población del análisis',w:'P',gate:1,c:'corral decide',tag:'Próxima versión',
+ {id:'population',n:'¿Quiénes entran?',t:'la población del análisis',w:'P',gate:1,c:'corral decide',
   is:'Decides a quiénes incluye el análisis y con qué criterio. Es la elección que más cambia una respuesta sin que se note.',
   ex:'corral decide "adultos desde los 18, la edad de la ley"',
-  how:['Queda en <code>DECISIONS.md</code>, y las revisiones siguientes la leen.','<code>corral decide</code> llega con la versión que sigue a la 0.4.12. Mientras tanto, la decisión se deja como una comprobación en el código.'],
+  how:['Queda en <code>DECISIONS.md</code>, y las revisiones siguientes la leen.','El agente propone la línea y no se escribe nada sin tu sí.'],
   rule:'Un filtro equivocado da un resultado que parece correcto.'}]},
 
 {n:'Análisis',q:'Qué responden',out:'un resultado con evidencia',nd:[

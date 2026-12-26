@@ -54,13 +54,24 @@ Then ask your question, or call the skill by name:
 /dsstack:dsstack Did emergency room waits get worse this year?
 ```
 
-For another agent that reads `SKILL.md` files, copy the folders in [`skills`](skills) to where it looks for them.
+### Other agents
+
+| Agent | Install | Update |
+|---|---|---|
+| Claude Code | the line above | `claude plugin update dsstack@dsstack` |
+| Antigravity | `agy plugin install https://github.com/paulovillarroel/dsstack` | the same line |
+| Gemini CLI | `gemini extensions install https://github.com/paulovillarroel/dsstack` | `gemini extensions update dsstack` |
+| Codex, Cursor, GitHub Copilot, OpenCode and others | `gh skill install paulovillarroel/dsstack --all --scope user --agent codex` | `gh skill update --all` |
+
+The last row uses [GitHub CLI](https://cli.github.com), where `gh skill` is in preview. Change `codex` to `cursor`, `github-copilot`, `opencode` or any agent in `gh skill install --help`. Without `--scope user`, the skills stay in the current project.
+
+What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## With Corral or without it
 
-[Corral](https://corral-term.dev) is a data science environment for the terminal. The person and the agent share the same R or Python session, with SQL on DuckDB. Corral applies the rules, keeps the record of what ran and reviews the work before it goes out. With Corral open, the skills work there. Without it, they use the project's own R or Python.
+[Corral](https://corral-term.dev) is a data science environment for the terminal. The person and the agent share the same R or Python session, with SQL on DuckDB. Corral applies the rules, keeps the record of what ran and reviews the work before it goes out. The skills don't need it: they use the R, Python or SQL you already have. With Corral open, they work in that shared session.
 
-The map uses commands from Corral 0.4.12. The exception is `corral decide`, labeled "Next version".
+The commands in the map are those of Corral 0.5.0.
 
 The map is a single page, `index.html`, with nothing to build. Its texts are in the `TEXT` constant, in English and Spanish.
 
