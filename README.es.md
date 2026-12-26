@@ -8,29 +8,66 @@ Mi stack de ciencia de datos: el recorrido de una pregunta hasta un resultado ap
 
 [![Mapa de dsstack: seis etapas unidas por flechas, de Pregunta a Entrega](dsstack.es.png)](https://paulovillarroel.github.io/dsstack/?lang=es)
 
-## Las seis etapas
+## Por qué la ciencia de datos necesita su propio stack
 
-| Etapa | Qué pasa | Qué decide la persona |
+Cuando un programa falla, casi siempre se nota: una prueba no pasa, una página no carga. Cuando un análisis falla, igual entrega un número. Un filtro que deja fuera a quienes no debía, un cruce que repite filas o un mes con la mitad de los datos dan un resultado tan ordenado como el correcto.
+
+La respuesta depende además de elecciones que personas cuidadosas harían de otra manera. En [un estudio](https://doi.org/10.1177/2515245917747646), 29 equipos recibieron los mismos datos y la misma pregunta, y sus estimaciones fueron de 0,89 a 2,93 (razones de odds, donde 1 es sin efecto). En aprendizaje automático, [una revisión](https://doi.org/10.1016/j.patter.2023.100804) encontró fuga de datos en 17 áreas, con 294 artículos afectados.
+
+[pstack](https://github.com/cursor/plugins/tree/main/pstack), [gstack](https://github.com/garrytan/gstack) y [superpowers](https://github.com/obra/superpowers) se hicieron para construir software, y varios de sus hábitos sirven aquí, como pedir pruebas de que algo funciona. dsstack empieza donde la prueba tiene que salir de los datos.
+
+| | Stack de software | Stack de ciencia de datos |
 |---|---|---|
-| Pregunta | Qué quieres saber y qué esperas encontrar | ¿Cuánto control tiene el agente? |
-| Datos | Carga, primera mirada y comprobaciones de calidad | |
-| Exploración | Limpieza, cruces, gráficos y valores raros | ¿Quiénes entran? |
-| Análisis | Método, modelo, supuestos y sensibilidad | ¿Cambia el método? |
-| Revisión | Comprobaciones, un segundo agente y el registro | ¿Qué concluyes? |
-| Entrega | Script, informe y repetición desde cero | ¿Sale? |
+| Parte de | una función o un error | una pregunta |
+| Un error se ve como | una prueba que falla, una caída | un número creíble |
+| Correcto significa | hace lo que dice la especificación | responde la pregunta, con sus límites a la vista |
+| La evidencia | pruebas que pasan | comprobaciones de los datos, supuestos revisados, la cifra calculada por otra vía |
+| La revisión mira | el cambio en el código | las elecciones: quiénes entran, el denominador, el método |
+| Lo que sale | código que sigue corriendo | un resultado atado a sus datos y a su script |
+| La persona decide | el diseño y el merge | quiénes entran, el método, la conclusión |
 
-En el mapa, cada tarjeta indica quién actúa (persona, agente o Corral) y abre una ficha con el detalle, casi siempre con un ejemplo.
+## Las skills
 
-## Con qué se hace
+| Etapa | Skill | Qué deja | Qué decide la persona |
+|---|---|---|---|
+| Todas | [`dsstack`](skills/dsstack/SKILL.md) | el recorrido, a la medida de la pregunta | |
+| Pregunta | [`ds-question`](skills/ds-question/SKILL.md) | una pregunta clara y lo que esperas | ¿Cuánto control tiene el agente? |
+| Datos | [`ds-data`](skills/ds-data/SKILL.md) | tablas con sus llaves, rangos y vacíos revisados | |
+| Exploración | [`ds-explore`](skills/ds-explore/SKILL.md) | una población definida | ¿Quiénes entran? |
+| Análisis | [`ds-analyze`](skills/ds-analyze/SKILL.md) | un resultado con su evidencia | ¿Cambia el método? |
+| Revisión | [`ds-review`](skills/ds-review/SKILL.md) | reparos resueltos y límites a la vista | ¿Qué concluyes? |
+| Entrega | [`ds-deliver`](skills/ds-deliver/SKILL.md) | un resultado que se repite desde cero | ¿Sale? |
 
-[Corral](https://corral-term.dev) es un entorno de ciencia de datos para la terminal. La persona y el agente comparten la misma sesión de R o Python, con SQL sobre DuckDB. Corral aplica las reglas, guarda el registro de lo que corrió y revisa antes de entregar.
+Las skills están en inglés y el agente te responde en tu idioma. Sirven para R, Python y SQL.
+
+## Cómo se usa
+
+En Claude Code, instala el plugin:
+
+```
+/plugin install dsstack --marketplace paulovillarroel/dsstack
+```
+
+Después haz tu pregunta, o llama a la skill por su nombre:
+
+```
+/dsstack:dsstack ¿Empeoraron este año las esperas en urgencia?
+```
+
+Para otro agente que lea archivos `SKILL.md`, copia las carpetas de [`skills`](skills) donde las busque.
+
+## Con Corral o sin él
+
+[Corral](https://corral-term.dev) es un entorno de ciencia de datos para la terminal. La persona y el agente comparten la misma sesión de R o Python, con SQL sobre DuckDB. Corral aplica las reglas, guarda el registro de lo que corrió y revisa antes de entregar. Con Corral abierto, las skills trabajan ahí. Sin él, usan el R o Python del proyecto.
 
 El mapa usa comandos de Corral 0.4.12. La excepción es `corral decide`, marcado como «Próxima versión».
 
-## Uso local
-
-Es una sola página, sin instalación ni compilación. Descarga el repositorio y abre `index.html`. Los textos están en la constante `TEXT`, dentro del mismo archivo, en inglés y en español.
+El mapa es una sola página, `index.html`, sin nada que compilar. Sus textos están en la constante `TEXT`, en inglés y en español.
 
 ## Créditos
 
 La idea de dibujar un stack como mapa viene de pstack, de [poteto](https://x.com/poteto), y del [mapa de pstack](https://erictechpro.github.io/super-board/pstack/) de Eric Tech.
+
+## Licencia
+
+[MIT](LICENSE).

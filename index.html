@@ -63,6 +63,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .st>header{display:flex;gap:10px;align-items:center;margin:0 0 20px;padding-bottom:10px;border-bottom:2px solid var(--c)}
 .st>header svg{width:24px;height:24px;color:var(--c)}
 .st h2{font-size:18px;color:var(--c)}
+.st>header a{display:inline-block;margin-top:3px;font:500 12.5px/1.5 var(--mono);color:var(--c);letter-spacing:-.02em}
 .st>header span{font-size:13px;color:var(--muted);display:block;margin-top:2px}
 
 .nd{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;padding:11px 12px 10px;border:1.5px solid var(--c);border-radius:9px;background:var(--card);text-align:start;transition:opacity .15s}
@@ -96,6 +97,16 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .base div{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .base dt{font:700 13.5px/1.3 var(--mono);color:var(--ink);letter-spacing:-.02em}
 .base dd{margin:2px 0 0;font-size:13px;line-height:1.35}
+#why{max-width:860px;margin:56px auto 0}
+#why h2{font-size:24px;letter-spacing:-.02em;margin:40px 0 12px}
+#why p{margin:0 0 14px}
+#why pre{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--canvas);color:var(--ink);font:13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#why ul{margin:0 0 14px;padding-left:20px}#why li{margin:5px 0}
+#why table{width:100%;border-collapse:collapse;margin:22px 0 8px;font-size:15px;line-height:1.4}
+#why th,#why td{text-align:start;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+#why thead th{color:var(--muted);font-weight:500}#why thead th:last-child{color:var(--accent);font-weight:700}
+#why table{table-layout:fixed}#why thead td{width:22%}#why thead th:first-of-type{width:32%}
+#why tbody th{color:var(--ink);font-weight:600}#why td:last-child{color:var(--ink)}
 footer{margin-top:16px;font-size:14px;color:var(--muted)}
 #loop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--s5);overflow:visible}
 
@@ -121,6 +132,9 @@ dialog nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
  .ret::before{display:none}.ret span{transform:none;padding:0;text-align:start}.ret span::before{content:"↺ ";color:var(--accent);font-weight:700}
 }
 @media(max-width:640px){
+ #why thead{display:none}#why table,#why tbody,#why tr,#why tbody th,#why td{display:block;width:auto}
+ #why tr{padding:12px 0;border-bottom:1px solid var(--line)}#why tbody th,#why td{border:0;padding:2px 0}
+ #why td::before{content:attr(data-h)": ";color:var(--muted)}
  .stages{grid-template-columns:minmax(0,1fr)}
  .stages{gap:46px}
  .base dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -149,6 +163,20 @@ dialog nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 </div>
 <footer><span data-t="foot">Click a card for the details.</span> <a href="https://github.com/paulovillarroel/dsstack" data-t="code">Code on GitHub</a></footer>
 
+<section id="why">
+ <h2 data-t="whyT">Why data science needs its own stack</h2>
+ <div data-t="why" class="prose"></div>
+ <table><thead><tr id="cmpH"></tr></thead><tbody id="cmp"></tbody></table>
+ <h2 data-t="whatT">What dsstack is made of</h2>
+ <div data-t="what" class="prose"></div>
+ <h2 data-t="useT">How to use it</h2>
+ <p data-t="use1"></p>
+ <pre>/plugin install dsstack --marketplace paulovillarroel/dsstack</pre>
+ <p data-t="use2"></p>
+ <pre data-t="ask"></pre>
+ <p data-t="use3"></p>
+</section>
+
 </main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 
@@ -158,6 +186,8 @@ const WHO={
  P:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
  A:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2.5L7 15M13 15h4"/>',
  C:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/>'};
+const REPO='https://github.com/paulovillarroel/dsstack';
+const SKILLS=['ds-question','ds-data','ds-explore','ds-analyze','ds-review','ds-deliver'];
 const ICONS=[
  '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-.9.6-1.500 1.100-1.500 2.200M12 17h.01"/>',
  '<ellipse cx="12" cy="5.500" rx="8" ry="3"/><path d="M4 5.500v13c0 1.700 3.600 3 8 3s8-1.300 8-3v-13M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/>',
@@ -170,7 +200,21 @@ const ICONS=[
    A card: id, name, short text, w = who acts, c = tool, is = what it is, ex = example, how = details,
    rule = rule of thumb; gate = a decision of the person, tag = label. Both languages keep the same ids. */
 const TEXT={
-en:{title:'dsstack · Data science with Corral',alt:'Corral\'s mascot, a plush sheepdog',pick:'Language',
+en:{skill:'Read this stage\'s skill',
+ whyT:'Why data science needs its own stack',
+ why:`<p>When software breaks, something usually shows it: a test fails, a page doesn't load. When an analysis breaks, it still returns a number. A filter that leaves out the wrong people, a join that repeats rows or a month with only half its data give a result as tidy as the correct one.</p>
+<p>The answer also depends on choices that careful people make differently. In <a href="https://doi.org/10.1177/2515245917747646">one study</a>, 29 teams got the same data and the same question, and their estimates went from 0.89 to 2.93 (odds ratios, where 1 means no effect). In machine learning, <a href="https://doi.org/10.1016/j.patter.2023.100804">a survey</a> found data leakage in 17 fields, affecting 294 papers.</p>
+<p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>, <a href="https://github.com/garrytan/gstack">gstack</a> and <a href="https://github.com/obra/superpowers">superpowers</a> were made to build software, and some of their habits carry over, like asking for proof that something works. dsstack starts where the proof has to come from the data.</p>`,
+ cmpH:['Software stack','Data science stack'],
+ cmp:[['It starts from','a feature or a bug','a question'],['An error looks like','a failed test, a crash','a believable number'],['Correct means','it does what the spec says','it answers the question, with its limits stated'],['The evidence','tests that pass','checks on the data, tested assumptions, a second route to the figure'],['A review looks at','the change in the code','the choices: who is in, the denominator, the method'],['What goes out','code that keeps running','a result tied to its data and its script'],['The person decides','the design and the merge','who is in, the method, the conclusion']],
+ whatT:'What dsstack is made of',
+ what:`<ul><li><b>The map</b> shows the path: six stages, who acts in each step and what stays with the person.</li>
+<li><b>Seven skills</b> teach it to your agent: one per stage, and <a href="https://github.com/paulovillarroel/dsstack/blob/main/skills/dsstack/SKILL.md">dsstack</a>, which connects them and decides how much of the path a question needs.</li>
+<li><b><a href="https://corral-term.dev">Corral</a></b> is where the work runs: one live session for you and the agent, with rules, a record and a second reviewer. The skills also work without it, with your own R or Python.</li></ul>`,
+ useT:'How to use it',use1:'In Claude Code, install the plugin:',use2:'Then ask your question, or call the skill by name:',
+ ask:'/dsstack:dsstack Did emergency room waits get worse this year?',
+ use3:`For another agent that reads <code>SKILL.md</code> files, copy the folders in <a href="https://github.com/paulovillarroel/dsstack/tree/main/skills">skills</a> to where it looks for them.`,
+ title:'dsstack · Data science with Corral',alt:'Corral\'s mascot, a plush sheepdog',pick:'Language',
  sub:'My data science stack: from a question to an approved result, with an AI agent and <a href="https://corral-term.dev">Corral</a>.',
  back:'The answer opens the next question',baseT:'The base',foot:'Click a card for the details.',code:'Code on GitHub',
  leaves:'Output',by:'Who acts',and:' and ',close:'Close',detail:'In detail',who:{P:'Person',A:'Agent',C:'Corral'},
@@ -329,7 +373,21 @@ stages:[
   rule:'Before you share it, <code>corral approve --status</code> confirms that nothing changed.'}]}
 ]},
 
-es:{title:'dsstack · Ciencia de datos con Corral',alt:'La mascota de Corral, un perro pastor de peluche',pick:'Idioma',
+es:{skill:'Leer la skill de esta etapa',
+ whyT:'Por qué la ciencia de datos necesita su propio stack',
+ why:`<p>Cuando un programa falla, casi siempre se nota: una prueba no pasa, una página no carga. Cuando un análisis falla, igual entrega un número. Un filtro que deja fuera a quienes no debía, un cruce que repite filas o un mes con la mitad de los datos dan un resultado tan ordenado como el correcto.</p>
+<p>La respuesta depende además de elecciones que personas cuidadosas harían de otra manera. En <a href="https://doi.org/10.1177/2515245917747646">un estudio</a>, 29 equipos recibieron los mismos datos y la misma pregunta, y sus estimaciones fueron de 0,89 a 2,93 (razones de odds, donde 1 es sin efecto). En aprendizaje automático, <a href="https://doi.org/10.1016/j.patter.2023.100804">una revisión</a> encontró fuga de datos en 17 áreas, con 294 artículos afectados.</p>
+<p><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a>, <a href="https://github.com/garrytan/gstack">gstack</a> y <a href="https://github.com/obra/superpowers">superpowers</a> se hicieron para construir software, y varios de sus hábitos sirven aquí, como pedir pruebas de que algo funciona. dsstack empieza donde la prueba tiene que salir de los datos.</p>`,
+ cmpH:['Stack de software','Stack de ciencia de datos'],
+ cmp:[['Parte de','una función o un error','una pregunta'],['Un error se ve como','una prueba que falla, una caída','un número creíble'],['Correcto significa','hace lo que dice la especificación','responde la pregunta, con sus límites a la vista'],['La evidencia','pruebas que pasan','comprobaciones de los datos, supuestos revisados, la cifra calculada por otra vía'],['La revisión mira','el cambio en el código','las elecciones: quiénes entran, el denominador, el método'],['Lo que sale','código que sigue corriendo','un resultado atado a sus datos y a su script'],['La persona decide','el diseño y el merge','quiénes entran, el método, la conclusión']],
+ whatT:'De qué está hecho dsstack',
+ what:`<ul><li><b>El mapa</b> muestra el recorrido: seis etapas, quién actúa en cada paso y qué queda en manos de la persona.</li>
+<li><b>Siete skills</b> se lo enseñan a tu agente: una por etapa, y <a href="https://github.com/paulovillarroel/dsstack/blob/main/skills/dsstack/SKILL.md">dsstack</a>, que las conecta y decide cuánto del recorrido necesita cada pregunta.</li>
+<li><b><a href="https://corral-term.dev">Corral</a></b> es donde corre el trabajo: una sesión viva para ti y el agente, con reglas, registro y un segundo revisor. Las skills también funcionan sin Corral, con tu propio R o Python.</li></ul>`,
+ useT:'Cómo se usa',use1:'En Claude Code, instala el plugin:',use2:'Después haz tu pregunta, o llama a la skill por su nombre:',
+ ask:'/dsstack:dsstack ¿Empeoraron este año las esperas en urgencia?',
+ use3:`Las skills están en inglés y el agente te responde en tu idioma. Para otro agente que lea archivos <code>SKILL.md</code>, copia las carpetas de <a href="https://github.com/paulovillarroel/dsstack/tree/main/skills">skills</a> donde las busque.`,
+ title:'dsstack · Ciencia de datos con Corral',alt:'La mascota de Corral, un perro pastor de peluche',pick:'Idioma',
  sub:'Mi stack de ciencia de datos: de una pregunta a un resultado aprobado, con un agente de IA y <a href="https://corral-term.dev">Corral</a>.',
  back:'La respuesta abre la siguiente pregunta',baseT:'La base',foot:'Toca una tarjeta para ver el detalle.',code:'Código en GitHub',
  leaves:'Deja',by:'Actúa',and:' y ',close:'Cerrar',detail:'En detalle',who:{P:'Persona',A:'Agente',C:'Corral'},
@@ -502,9 +560,11 @@ function render(lang){
  $('#lang').setAttribute('aria-label',L.pick);$('header img').alt=L.alt;
  $('#stages').innerHTML=L.stages.map((s,i)=>{
   s.nd.forEach(d=>{ALL[d.id]={...d,c:`var(--s${i+1})`,g:s.n};ORDER.push(d.id)});
-  return `<section class="st" style="--c:var(--s${i+1})"><header>${svg(ICONS[i])}<div><h2>${s.n}</h2><span>${s.q}</span></div></header>${s.nd.map((d,j)=>card(d)+(j<s.nd.length-1?`<div class="ar${j===s.nd.length-2?' last':''}"></div>`:'')).join('')}<div class="out"><p><small>${L.leaves}</small>${s.out}</p></div></section>`}).join('');
+  return `<section class="st" style="--c:var(--s${i+1})"><header>${svg(ICONS[i])}<div><h2>${s.n}</h2><span>${s.q}</span><a href="${REPO}/blob/main/skills/${SKILLS[i]}/SKILL.md" title="${L.skill}">${SKILLS[i]}</a></div></header>${s.nd.map((d,j)=>card(d)+(j<s.nd.length-1?`<div class="ar${j===s.nd.length-2?' last':''}"></div>`:'')).join('')}<div class="out"><p><small>${L.leaves}</small>${s.out}</p></div></section>`}).join('');
  $('#base').innerHTML=L.base.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
  $('#who').innerHTML=Object.keys(WHO).map(k=>`<span>${svg(WHO[k])}${L.who[k]}</span>`).join('');
+ $('#cmpH').innerHTML='<td></td>'+L.cmpH.map(x=>`<th scope="col">${x}</th>`).join('');
+ $('#cmp').innerHTML=L.cmp.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map((x,i)=>`<td data-h="${L.cmpH[i]}">${x}</td>`).join('')}</tr>`).join('');
  loop();
 }
 
