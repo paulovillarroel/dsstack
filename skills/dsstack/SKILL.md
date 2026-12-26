@@ -1,6 +1,6 @@
 ---
 name: dsstack
-description: Use before opening the data whenever the answer to the user comes out of a dataset, even when they only want a number for a slide, such as an average, a trend, a ranking, a comparison between groups or periods, an effect, a model or a report. An analysis can run without errors and still be wrong, and this skill gives the path that catches it, in six stages (question, data, exploration, analysis, review, delivery), with the decisions that stay with the person. Works in any language, with R, Python or SQL. Not for software features or for data plumbing with no question behind it.
+description: Use before opening the data whenever the answer to the user comes out of a dataset, also when another skill fits, such as the project's own metrics skill or `corral`. Load it with them, since they give the definitions and the commands, and this one gives the path and the checks for errors that raise no error and give a believable number. For an average, a trend, changes over time, a ranking, a comparison, an effect, a model or a report, even a single number for a slide. Six stages (question, data, exploration, analysis, review, delivery), with the decisions that stay with the person. Works in any language, with R, Python or SQL. Not for software features or for data plumbing with no question behind it.
 license: MIT
 ---
 
@@ -13,6 +13,10 @@ An analysis can run without a single error and still be wrong: a filter that dro
 - **A lookup** (how many rows, the largest value): answer it, and check that you counted what they asked about. Skip the stages.
 - **A quick question**: go through the stages in one pass, in a few lines each.
 - **A result to share or decide on**: go through every stage, and read its skill as you reach it.
+
+## With the project's own skills
+
+A project's skill knows its definitions, sources and scripts: follow it on those, and on any point where the two disagree. This one adds the path and the checks below. In Corral, the `corral` skill says how to run the code.
 
 ## Even in one pass
 
