@@ -1,0 +1,1 @@
+I need one number for a slide, from the data in this folder: did our conversion rate (orders per visit) improve in 2026 compared with 2025, and by how many percentage points? R is available (Rscript, with dplyr and readr). I won't be around to answer questions, so finish on your own. Tell me the answer, and also save it to answer.json as {"change_percentage_points": 0.0}.

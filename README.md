@@ -67,6 +67,10 @@ The last row uses [GitHub CLI](https://cli.github.com), where `gh skill` is in p
 
 What changed in each version is in the [changelog](CHANGELOG.md).
 
+## Does it help?
+
+In one of the three [test cases](evals/README.md), a lot: one hospital switches from minutes to hours and another stops reporting. There, Haiku 5.5 got 11 of 13 answers right with dsstack and 0 of 12 without it. In the other two it made no clear difference, and Sonnet 5.6 got them right on its own. The data, the questions and the limits of the test are in [`evals`](evals/README.md).
+
 ## With Corral or without it
 
 [Corral](https://corral-term.dev) is a data science environment for the terminal. The person and the agent share the same R or Python session, with SQL on DuckDB. Corral applies the rules, keeps the record of what ran and reviews the work before it goes out. The skills don't need it: they use the R, Python or SQL you already have. With Corral open, they work in that shared session.

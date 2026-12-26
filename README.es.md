@@ -67,6 +67,10 @@ La última fila usa [GitHub CLI](https://cli.github.com), donde `gh skill` está
 
 Los cambios de cada versión están en el [changelog](CHANGELOG.md), en inglés.
 
+## ¿Sirve de algo?
+
+En uno de los tres [casos de prueba](evals/README.md), mucho: un hospital pasa de minutos a horas y otro deja de reportar. Ahí Haiku 5.5 acertó 11 de 13 respuestas con dsstack y 0 de 12 sin él. En los otros dos no hubo una diferencia clara, y Sonnet 5.6 acertó por su cuenta. Los datos, las preguntas y los límites de la prueba están en [`evals`](evals/README.md) (en inglés).
+
 ## Con Corral o sin él
 
 [Corral](https://corral-term.dev) es un entorno de ciencia de datos para la terminal. La persona y el agente comparten la misma sesión de R o Python, con SQL sobre DuckDB. Corral aplica las reglas, guarda el registro de lo que corrió y revisa antes de entregar. Las skills no lo necesitan: usan el R, Python o SQL que ya tienes. Con Corral abierto, trabajan en esa sesión compartida.
