@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>dsstack · Ciencia de datos con Corral</title>
-<meta name="description" content="Un flujo para trabajar con datos junto a un agente de IA, con Corral: de una pregunta a un resultado aprobado, en seis etapas y cinco decisiones.">
+<title>dsstack · Data science with Corral</title>
+<meta name="description" content="A workflow for data science with an AI agent and Corral: from a question to an approved result, in six stages and five decisions.">
 <link rel="canonical" href="https://paulovillarroel.github.io/dsstack/">
+<link rel="alternate" hreflang="en" href="https://paulovillarroel.github.io/dsstack/">
+<link rel="alternate" hreflang="es" href="https://paulovillarroel.github.io/dsstack/?lang=es">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://paulovillarroel.github.io/dsstack/">
-<meta property="og:title" content="dsstack · Ciencia de datos con Corral">
-<meta property="og:description" content="De una pregunta a un resultado aprobado: seis etapas, cinco decisiones y un agente de IA que hace el trabajo.">
+<meta property="og:title" content="dsstack · Data science with Corral">
+<meta property="og:description" content="From a question to an approved result: six stages, five decisions and an AI agent that does the work.">
 <meta property="og:image" content="https://paulovillarroel.github.io/dsstack/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="es_CL">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mascot.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,9 +42,13 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 main{max-width:1520px;margin:auto;padding:28px max(16px,2vw) 48px}
 
-header{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin-bottom:20px}
+header{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;margin-bottom:20px}
 header img{width:84px;height:84px;object-fit:contain;grid-row:span 3}
-header p{margin:0}
+header p{margin:0;grid-column:2/-1}
+#lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:start}
+#lang button{width:44px;height:42px;border:0;background:var(--card);color:var(--muted);font:700 13px var(--mono)}
+#lang button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+#lang button:focus-visible{outline-offset:-4px}
 h1{font-size:clamp(32px,4vw,44px);letter-spacing:-.06em;align-self:end;font-family:var(--mono)}
 #who{display:flex;flex-wrap:wrap;gap:4px 18px;align-self:start;font-size:14px;color:var(--muted)}
 #who span{display:flex;align-items:center;gap:6px}
@@ -128,47 +134,217 @@ dialog nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 <body>
 <main>
 <header>
- <img src="mascot.webp" alt="La mascota de Corral, un perro pastor de peluche">
+ <img src="mascot.webp" alt="Corral's mascot, a plush sheepdog">
  <h1>dsstack</h1>
- <p>Mi stack de ciencia de datos: de una pregunta a un resultado aprobado, con un agente de IA y <a href="https://corral-term.dev">Corral</a>.</p>
+ <div id="lang" role="group" aria-label="Language"><button type="button" data-lang="en" title="English">EN</button><button type="button" data-lang="es" title="Español">ES</button></div>
+ <p data-t="sub">My data science stack: from a question to an approved result, with an AI agent and <a href="https://corral-term.dev">Corral</a>.</p>
  <p id="who"></p>
 </header>
 
 <div id="map">
  <div class="stages" id="stages"></div>
- <div class="ret"><span>La respuesta abre la siguiente pregunta</span></div>
- <div class="base"><h2>La base</h2><dl id="base"></dl></div>
+ <div class="ret"><span data-t="back">The answer opens the next question</span></div>
+ <div class="base"><h2 data-t="baseT">The base</h2><dl id="base"></dl></div>
  <svg id="loop" aria-hidden="true"></svg>
 </div>
-<footer>Toca una tarjeta para ver el detalle. <a href="https://github.com/paulovillarroel/dsstack">Código en GitHub</a></footer>
+<footer><span data-t="foot">Click a card for the details.</span> <a href="https://github.com/paulovillarroel/dsstack" data-t="code">Code on GitHub</a></footer>
 
 </main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 
 <script>
 {
-const $=s=>document.querySelector(s);
-const svg=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-
 const WHO={
- P:['Persona',svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')],
- A:['Agente',svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2.5L7 15M13 15h4"/>')],
- C:['Corral',svg('<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/>')]};
+ P:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
+ A:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2.5L7 15M13 15h4"/>',
+ C:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/>'};
+const ICONS=[
+ '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-.9.6-1.500 1.100-1.500 2.200M12 17h.01"/>',
+ '<ellipse cx="12" cy="5.500" rx="8" ry="3"/><path d="M4 5.500v13c0 1.700 3.600 3 8 3s8-1.300 8-3v-13M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/>',
+ '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 13v-2M11 13V8M14 13v-3"/>',
+ '<path d="M4 4v16h16M7 16l4-5 3 2.500L20 7"/><circle cx="20" cy="7" r="1"/>',
+ '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/>',
+ '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>'];
 
-/* Cada etapa: nombre, pregunta, icono, lo que entrega y sus pasos.
-   Paso: id, nombre, texto corto, quién actúa, c = herramienta, is = qué es, ex = ejemplo, how = detalle,
-   rule = regla; gate = decisión de la persona, tag = etiqueta. */
-const ST=[
-{n:'Pregunta',q:'Qué quieres saber',i:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-.9.6-1.500 1.100-1.500 2.200M12 17h.01"/>',out:'una pregunta clara',nd:[
- {id:'pregunta',n:'Tu pregunta',t:'con tus palabras, como a un colega',w:'P',tag:'Empieza aquí',
+/* The texts, by language. Each stage: name, question, what it leaves (out) and its cards (nd).
+   A card: id, name, short text, w = who acts, c = tool, is = what it is, ex = example, how = details,
+   rule = rule of thumb; gate = a decision of the person, tag = label. Both languages keep the same ids. */
+const TEXT={
+en:{title:'dsstack · Data science with Corral',alt:'Corral\'s mascot, a plush sheepdog',pick:'Language',
+ sub:'My data science stack: from a question to an approved result, with an AI agent and <a href="https://corral-term.dev">Corral</a>.',
+ back:'The answer opens the next question',baseT:'The base',foot:'Click a card for the details.',code:'Code on GitHub',
+ leaves:'Output',by:'Who acts',and:' and ',close:'Close',detail:'In detail',who:{P:'Person',A:'Agent',C:'Corral'},
+ base:[['R and Python','the live session'],['SQL on DuckDB','big tables'],['Quarto','the reports'],['Mirador','plots and tables'],['Your agent','Claude Code, Codex, Gemini…'],['Corral','rules, record and review']],
+stages:[
+{n:'Question',q:'What to find out',out:'a clear question',nd:[
+ {id:'question',n:'Your question',t:'in your words, as to a colleague',w:'P',tag:'Start here',
+  is:'It all starts with something you want to know. You write it in your agent\'s chat, before thinking about code.',
+  how:['Which decision depends on the answer.','Who it is about, and over what period.'],
+  rule:'The reviewer reads your question too, exactly as you wrote it.'},
+ {id:'expectation',n:'What you expect',t:'write it down before the data',w:'P',
+  is:'You write the result you expect and why. It makes the answer easier to judge later.',
+  how:['One sentence is enough.','If the result surprises you, you know what to compare it with.'],
+  rule:'A written expectation protects you from "I knew it all along".'},
+ {id:'workspace',n:'Workspace',t:'agent, script, console, variables',w:'P',c:'corral',
+  is:'You open Corral in the project folder. You and the agent face the same R or Python console.',
+  ex:'cd my-project\ncorral',
+  how:['One folder per project, with its data and its scripts.'],
+  rule:'One session for both of you.'},
+ {id:'control',n:'How much control?',t:'the agent\'s rules here',w:'P',gate:1,c:'corral profile',
+  is:'You choose once per project what the agent can run without asking, and how much of the results it sees.',
+  ex:'corral profile balanced --project',
+  how:['<b>open</b>: everything runs.','<b>balanced</b>: only what is high risk asks. This is the default.','<b>standard</b>: every request asks.','<b>sensitive</b>: for personal data. Every request asks, and the agent sees the structure of the results without their values.'],
+  rule:'Corral\'s code applies the rules, whatever the model decides.'}]},
+
+{n:'Data',q:'What you have',out:'checked tables',nd:[
+ {id:'session',n:'Shared session',t:'the agent looks before it runs',w:'A',c:'corral context',
+  is:'The agent asks which consoles are open, which rules you set and which objects exist, without typing anything in your console.',
+  ex:'corral context --json\ncorral vars --json',
+  how:['It uses your names and avoids overwriting your objects.'],
+  rule:'Looking is free. Guessing is expensive.'},
+ {id:'load',n:'Load',t:'files or a database',w:'A',c:'corral eval',
+  is:'The agent runs its code in your console. You watch it happen, and the objects stay in your session.',
+  ex:'corral eval \'sales <- readr::read_csv("data/sales.csv")\'',
+  how:['CSV, Parquet or a connection, in R or Python.','You set up the credentials.'],
+  rule:'The raw data is never modified.'},
+ {id:'long',n:'Long queries',t:'apart, with the console free',w:'A',c:'corral run',
+  is:'What takes minutes runs in an R or Python of its own, up to three at a time.',
+  ex:'corral run scripts/download.R 2026',
+  how:['It reads files or a database and writes files.','<code>corral jobs</code> tells you how each one is going.'],
+  rule:'The console stays free, so you can keep thinking.'},
+ {id:'look',n:'First look',t:'rows, columns and types',w:'PA',c:'View()',
+  is:'The table opens in the terminal\'s viewer. You both look at the same thing.',
+  ex:'corral eval \'View(sales)\'',
+  how:['What each row stands for.','Which columns came in with the wrong type.'],
+  rule:'First, understand what a row is.'},
+ {id:'quality',n:'Quality',t:'keys, missing values, ranges',w:'A',c:'stopifnot()',
+  is:'What you take for granted about the data is written as a check that fails when it stops being true.',
+  ex:'stopifnot("one row per sale" = !anyDuplicated(sales$id))',
+  how:['In Python, with <code>assert</code>.','Corral records each check and whether it held.'],
+  rule:'When a check fails, talk about it. Never loosen it to make it pass.'}]},
+
+{n:'Exploration',q:'What it shows',out:'a defined population',nd:[
+ {id:'cleaning',n:'Cleaning',t:'routine steps, always named',w:'A',c:'dplyr · polars',
+  is:'The agent handles the everyday steps on its own and tells you how many rows each one changed.',
+  how:['Recode labels, fix types, drop a few missing values.','Corral measures how each table changed.'],
+  ex:'corral audit --changes',
+  rule:'Routine steps don\'t interrupt you, but they are always named.'},
+ {id:'joins',n:'Joins',t:'SQL over your tables',w:'A',c:'DuckDB',
+  is:'You query the session\'s tables by name with SQL, and the result comes back to the session.',
+  ex:'corral eval --lang sql \'SELECT region, sum(amount) AS total FROM sales GROUP BY region\'',
+  how:['Count the rows before and after each join.','Each result carries a fingerprint, so you can repeat the query and compare.'],
+  rule:'A join that repeats rows changes every total.'},
+ {id:'plots',n:'Plots',t:'in the browser, alongside',w:'PA',c:'Mirador',
+  is:'Every plot shows up in Mirador, Corral\'s viewer. The agent sees it too, so it can fix it.',
+  ex:'corral plots',
+  how:['ggplot2, matplotlib, seaborn or plotnine.','The history keeps the earlier ones.'],
+  rule:'Plot before you model.'},
+ {id:'outliers',n:'Outliers',t:'which ones drive the result',w:'A',
+  is:'The agent separates typing errors from real extreme cases, and shows you how much they weigh.',
+  how:['The result with them and without them.','A proposal, with its alternatives.'],
+  rule:'Dropping cases that change the result is your decision.'},
+ {id:'population',n:'Who is in?',t:'the population you analyze',w:'P',gate:1,c:'corral decide',tag:'Next version',
+  is:'You decide who the analysis includes and by what criterion. No other choice changes an answer so quietly.',
+  ex:'corral decide "adults are 18 and over, the law\'s age"',
+  how:['It is kept in <code>DECISIONS.md</code>, and later reviews read it.','<code>corral decide</code> comes with the version after 0.4.12. Until then, the decision stays as a check in the code.'],
+  rule:'A wrong filter gives a result that looks right.'}]},
+
+{n:'Analysis',q:'What it answers',out:'a result with evidence',nd:[
+ {id:'method',n:'Method',t:'the one that fits the question',w:'A',
+  is:'Estimating, predicting and testing a hypothesis are different goals. The agent proposes a method and explains why it answers yours.',
+  how:['The type of outcome: continuous, count, yes or no, time to an event.','Whether the rows are independent.','Whether the sample is large enough.'],
+  rule:'The standard method is where you start.'},
+ {id:'model',n:'Model',t:'in your session, in plain sight',w:'A',c:'corral eval',
+  is:'The model is fitted in your console and stays there as an object you can open and inspect.',
+  ex:'corral eval --why "Fits the amount by region" \'m <- lm(amount ~ region, data = sales)\'',
+  how:['With a fixed seed when chance plays a part.','The agent says how many models it tried.'],
+  rule:'Trying many models and reporting only one is also a mistake.'},
+ {id:'assumptions',n:'Assumptions',t:'each method has its own',w:'A',c:'check_model()',
+  is:'Every model comes with evidence that it suits this data.',
+  ex:'performance::check_model(m)',
+  how:['Residuals and influential points in a regression.','Proportional hazards in a Cox model.','Validation without leakage in a predictive one.'],
+  rule:'An assumption that couldn\'t be checked is stated as a limit.'},
+ {id:'sensitivity',n:'Sensitivity',t:'does the result hold up',w:'A',
+  is:'The analysis is repeated with another reasonable option, and the two are compared.',
+  how:['Another specification or a robust method.','Without the most influential cases.'],
+  rule:'A solid conclusion survives a reasonable change.'},
+ {id:'switch',n:'Change the method?',t:'when an assumption fails',w:'P',gate:1,
+  is:'Moving to another model changes what the result means. The agent proposes, shows the effect and waits.',
+  how:['Which assumption failed and how much it matters.','Which alternatives there are and what each one answers.'],
+  rule:'Choose the method for the question, before you see the result.'}]},
+
+{n:'Review',q:'Does it hold?',out:'your conclusion',nd:[
+ {id:'checks',n:'Checks',t:'which ones held',w:'C',c:'corral audit',
+  is:'Corral keeps every <code>stopifnot()</code> and <code>assert</code> that ran, with its result.',
+  ex:'corral audit --checks',
+  how:['The evidence comes from the record, and you can read it without going through the agent.'],
+  rule:'What the agent tells you is its version. The record is what happened.'},
+ {id:'second',n:'Second agent',t:'reads the code, not the chat',w:'C',
+  is:'When a turn did more than look at the data, another agent reviews the code and your request with a clean context.',
+  how:['It works on its own at the end of each turn. <code>corral config turn_review off</code> turns it off.','What it finds goes back to the agent first.','It doesn\'t run in a <code>sensitive</code> project.'],
+  rule:'To whoever wrote the filter, the filter looks right.'},
+ {id:'fixes',n:'Fixes',t:'the problem goes back to the analysis',w:'A',
+  is:'The agent fixes what is wrong, or explains why the decision holds.',
+  how:['Doubts are settled with a short check in the session.'],
+  rule:'Every concern gets a fix or a reason.'},
+ {id:'summary',n:'Summary',t:'each choice and its limits',w:'A',
+  is:'The agent closes with what it found, what it chose along the way and what it couldn\'t check.',
+  how:['Which assumptions it checked and what it saw.','What the review said and what it did about it.'],
+  rule:'A summary without limits is incomplete.'},
+ {id:'record',n:'Record',t:'what ran without asking',w:'P',c:'corral audit',
+  is:'You see at once what happened while it worked: files written, rows dropped, models fitted.',
+  ex:'corral audit --noted\ncorral audit --summary',
+  how:['Read the code and the results first, then the summary.'],
+  rule:'Reviewing at the end costs less than approving every line.'},
+ {id:'conclusion',n:'Your conclusion?',t:'the answer is yours',w:'P',gate:1,
+  is:'You compare the result with what you expected and decide what can be claimed.',
+  how:['If another question comes up, you go back to the start.','If the result is going out, it moves on to Delivery.'],
+  rule:'The agent brings the evidence. You answer for the conclusion.'}]},
+
+{n:'Delivery',q:'Ready to go out',out:'an approved result',nd:[
+ {id:'script',n:'Script',t:'the analysis in one file',w:'A',c:'corral script',
+  is:'What worked in the console moves to a script that starts from the data and ends at the result.',
+  ex:'corral script --save analysis/sales.R\ncorral audit --script --save',
+  how:['The second command builds the script from what the agents ran, in order.'],
+  rule:'If it only exists in the console, it isn\'t finished yet.'},
+ {id:'report',n:'Report',t:'text, code and results',w:'A',c:'corral preview',
+  is:'A Quarto document brings the explanation and the figures together. You see it in the browser, updated each time you save.',
+  ex:'corral preview report.qmd\ncorral render report.qmd --to pdf',
+  how:['The document loads its own data.','HTML, PDF or Word.'],
+  rule:'The numbers in the text come from the code.'},
+ {id:'scratch',n:'From scratch',t:'all of it again, in a copy',w:'C',c:'corral verify',
+  is:'Corral reruns the script in a copy of the project, in a fresh R or Python, and compares the files.',
+  ex:'corral verify analysis/sales.R',
+  how:['It exposes what depended on a stray object, a step done by hand or a missing seed.'],
+  rule:'If it can\'t be repeated, it doesn\'t go out.'},
+ {id:'opinion',n:'Second opinion',t:'another agent reviews the script',w:'C',c:'corral review',
+  is:'A reviewer that never saw the conversation judges the script\'s decisions and proposes checks, which Corral runs separately.',
+  ex:'corral review analysis/sales.R',
+  how:['A script can repeat perfectly with the wrong filter. This review looks at the filter.'],
+  rule:'Its verdict is evidence for your decision.'},
+ {id:'ship',n:'Does it go out?',t:'one approval, with everything in view',w:'P',gate:1,c:'corral approve',
+  is:'You approve once, with what the rerun and the review found.',
+  ex:'corral approve analysis/sales.R\ncorral approve --status',
+  how:['Your yes is tied to the project\'s files.','If the script, the data or a result changes, the approval no longer holds.'],
+  rule:'Before you share it, <code>corral approve --status</code> confirms that nothing changed.'}]}
+]},
+
+es:{title:'dsstack · Ciencia de datos con Corral',alt:'La mascota de Corral, un perro pastor de peluche',pick:'Idioma',
+ sub:'Mi stack de ciencia de datos: de una pregunta a un resultado aprobado, con un agente de IA y <a href="https://corral-term.dev">Corral</a>.',
+ back:'La respuesta abre la siguiente pregunta',baseT:'La base',foot:'Toca una tarjeta para ver el detalle.',code:'Código en GitHub',
+ leaves:'Deja',by:'Actúa',and:' y ',close:'Cerrar',detail:'En detalle',who:{P:'Persona',A:'Agente',C:'Corral'},
+ base:[['R y Python','la sesión viva'],['SQL en DuckDB','tablas grandes'],['Quarto','los informes'],['Mirador','gráficos y tablas'],['Tu agente','Claude Code, Codex, Gemini…'],['Corral','reglas, registro y revisión']],
+stages:[
+{n:'Pregunta',q:'Qué quieres saber',out:'una pregunta clara',nd:[
+ {id:'question',n:'Tu pregunta',t:'con tus palabras, como a un colega',w:'P',tag:'Empieza aquí',
   is:'Todo parte de algo que quieres saber. La escribes en el chat del agente, sin pensar todavía en el código.',
   how:['Qué decisión depende de la respuesta.','De quiénes se habla y en qué periodo.'],
   rule:'El revisor también lee la pregunta, tal como la escribiste.'},
- {id:'esperas',n:'Lo que esperas',t:'anótalo antes de ver los datos',w:'P',
+ {id:'expectation',n:'Lo que esperas',t:'anótalo antes de ver los datos',w:'P',
   is:'Escribes qué resultado esperas y por qué. Después será más fácil juzgar la respuesta.',
   how:['Una frase alcanza.','Si el resultado te sorprende, ya sabes contra qué compararlo.'],
   rule:'Una expectativa escrita protege del «ya lo sabía».'},
- {id:'espacio',n:'Espacio de trabajo',t:'agente, script, consola y variables',w:'P',c:'corral',
+ {id:'workspace',n:'Espacio de trabajo',t:'agente, script, consola y variables',w:'P',c:'corral',
   is:'Abres Corral en la carpeta del proyecto. El agente y tú quedan frente a la misma consola de R o Python.',
   ex:'cd mi-proyecto\ncorral',
   how:['Una carpeta por proyecto, con sus datos y sus scripts.'],
@@ -179,123 +355,123 @@ const ST=[
   how:['<b>open</b>: corre todo.','<b>balanced</b>: pregunta solo lo de riesgo alto. Es el que viene por defecto.','<b>standard</b>: pregunta antes de cada pedido.','<b>sensitive</b>: para datos personales. Pregunta siempre, y el agente ve la estructura de los resultados sin sus valores.'],
   rule:'Las reglas las aplica el código de Corral, decida lo que decida el modelo.'}]},
 
-{n:'Datos',q:'Qué hay y cómo viene',i:'<ellipse cx="12" cy="5.500" rx="8" ry="3"/><path d="M4 5.500v13c0 1.700 3.600 3 8 3s8-1.300 8-3v-13M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/>',out:'tablas revisadas',nd:[
- {id:'sesion',n:'Sesión compartida',t:'el agente mira antes de correr',w:'A',c:'corral context',
+{n:'Datos',q:'Qué hay y cómo viene',out:'tablas revisadas',nd:[
+ {id:'session',n:'Sesión compartida',t:'el agente mira antes de correr',w:'A',c:'corral context',
   is:'El agente pregunta qué consolas hay, qué reglas pusiste y qué objetos existen, sin escribir nada en tu consola.',
   ex:'corral context --json\ncorral vars --json',
   how:['Usa tus nombres y evita pisar tus objetos.'],
   rule:'Mirar no cuesta nada; adivinar, sí.'},
- {id:'carga',n:'Carga',t:'archivos o una base de datos',w:'A',c:'corral eval',
+ {id:'load',n:'Carga',t:'archivos o una base de datos',w:'A',c:'corral eval',
   is:'El agente corre el código en tu consola. Lo ves pasar y los objetos quedan en tu sesión.',
   ex:'corral eval \'ventas <- readr::read_csv("data/ventas.csv")\'',
   how:['CSV, Parquet o una conexión, en R o en Python.','Las credenciales las configuras tú.'],
   rule:'Los datos originales no se modifican.'},
- {id:'largas',n:'Consultas largas',t:'aparte, con la consola libre',w:'A',c:'corral run',
+ {id:'long',n:'Consultas largas',t:'aparte, con la consola libre',w:'A',c:'corral run',
   is:'Lo que tarda minutos corre en un R o Python propio, hasta tres a la vez.',
   ex:'corral run scripts/descarga.R 2026',
   how:['Lee archivos o una base y escribe archivos.','<code>corral jobs</code> dice cómo va cada uno.'],
   rule:'La consola queda libre para seguir pensando.'},
- {id:'mirada',n:'Primera mirada',t:'filas, columnas y tipos',w:'PA',c:'View()',
+ {id:'look',n:'Primera mirada',t:'filas, columnas y tipos',w:'PA',c:'View()',
   is:'La tabla se abre en el visor de la terminal. Los dos miran lo mismo.',
   ex:'corral eval \'View(ventas)\'',
   how:['Qué representa cada fila.','Qué columnas llegaron con el tipo equivocado.'],
   rule:'Primero entender qué es una fila.'},
- {id:'calidad',n:'Calidad',t:'llaves, faltantes y rangos',w:'A',c:'stopifnot()',
+ {id:'quality',n:'Calidad',t:'llaves, faltantes y rangos',w:'A',c:'stopifnot()',
   is:'Lo que se da por cierto de los datos queda escrito como una comprobación que falla si deja de cumplirse.',
   ex:'stopifnot("una fila por venta" = !anyDuplicated(ventas$id))',
   how:['En Python, con <code>assert</code>.','Corral anota cada comprobación y si se cumplió.'],
   rule:'Si una comprobación falla, se conversa. Nunca se afloja para que pase.'}]},
 
-{n:'Exploración',q:'Qué muestran',i:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 13v-2M11 13V8M14 13v-3"/>',out:'una población definida',nd:[
- {id:'limpieza',n:'Limpieza',t:'lo rutinario, con su efecto',w:'A',c:'dplyr · polars',
+{n:'Exploración',q:'Qué muestran',out:'una población definida',nd:[
+ {id:'cleaning',n:'Limpieza',t:'lo rutinario, con su efecto',w:'A',c:'dplyr · polars',
   is:'El agente resuelve solo lo cotidiano y te dice cuántas filas cambió cada paso.',
   how:['Recodificar etiquetas, corregir tipos, quitar unos pocos faltantes.','Corral mide cómo cambió cada tabla.'],
   ex:'corral audit --changes',
   rule:'Lo rutinario no te interrumpe, pero siempre se nombra.'},
- {id:'cruces',n:'Cruces',t:'SQL sobre tus tablas',w:'A',c:'DuckDB',
+ {id:'joins',n:'Cruces',t:'SQL sobre tus tablas',w:'A',c:'DuckDB',
   is:'Las tablas de la sesión se consultan con SQL por su nombre, y el resultado vuelve a la sesión.',
   ex:'corral eval --lang sql \'SELECT region, sum(monto) AS total FROM ventas GROUP BY region\'',
   how:['Contar las filas antes y después de cada cruce.','Cada resultado trae una huella para repetir la consulta y comparar.'],
   rule:'Un cruce que repite filas cambia todos los totales.'},
- {id:'graficos',n:'Gráficos',t:'en el navegador, al lado',w:'PA',c:'Mirador',
+ {id:'plots',n:'Gráficos',t:'en el navegador, al lado',w:'PA',c:'Mirador',
   is:'Cada gráfico aparece en Mirador, el visor de Corral. El agente también lo ve, así que puede corregirlo.',
   ex:'corral plots',
   how:['ggplot2, matplotlib, seaborn o plotnine.','El historial guarda los anteriores.'],
   rule:'Antes de modelar, graficar.'},
- {id:'raros',n:'Valores raros',t:'cuáles mueven el resultado',w:'A',
+ {id:'outliers',n:'Valores raros',t:'cuáles mueven el resultado',w:'A',
   is:'El agente separa los errores de digitación de los casos extremos reales, y te muestra cuánto pesan.',
   how:['El resultado con ellos y sin ellos.','Una propuesta, con sus alternativas.'],
   rule:'Quitar casos que cambian el resultado es una decisión tuya.'},
- {id:'quienes',n:'¿Quiénes entran?',t:'la población del análisis',w:'P',gate:1,c:'corral decide',tag:'Próxima versión',
+ {id:'population',n:'¿Quiénes entran?',t:'la población del análisis',w:'P',gate:1,c:'corral decide',tag:'Próxima versión',
   is:'Decides a quiénes incluye el análisis y con qué criterio. Es la elección que más cambia una respuesta sin que se note.',
   ex:'corral decide "adultos desde los 18, la edad de la ley"',
   how:['Queda en <code>DECISIONS.md</code>, y las revisiones siguientes la leen.','<code>corral decide</code> llega con la versión que sigue a la 0.4.12. Mientras tanto, la decisión se deja como una comprobación en el código.'],
   rule:'Un filtro equivocado da un resultado que parece correcto.'}]},
 
-{n:'Análisis',q:'Qué responden',i:'<path d="M4 4v16h16M7 16l4-5 3 2.500L20 7"/><circle cx="20" cy="7" r="1"/>',out:'un resultado con evidencia',nd:[
- {id:'metodo',n:'Método',t:'el que calza con la pregunta',w:'A',
+{n:'Análisis',q:'Qué responden',out:'un resultado con evidencia',nd:[
+ {id:'method',n:'Método',t:'el que calza con la pregunta',w:'A',
   is:'Estimar, predecir y contrastar una hipótesis son metas distintas. El agente propone un método y explica por qué responde a la tuya.',
   how:['El tipo de resultado: continuo, conteo, sí o no, tiempo hasta un evento.','Si las filas son independientes.','Si la muestra alcanza.'],
   rule:'El método estándar es el punto de partida.'},
- {id:'modelo',n:'Modelo',t:'en tu sesión, a la vista',w:'A',c:'corral eval',
+ {id:'model',n:'Modelo',t:'en tu sesión, a la vista',w:'A',c:'corral eval',
   is:'El modelo se ajusta en tu consola y queda como un objeto que puedes abrir y revisar.',
   ex:'corral eval --why "Ajusta el monto por región" \'m <- lm(monto ~ region, data = ventas)\'',
   how:['Con semilla fija cuando hay azar.','El agente dice cuántos modelos probó.'],
   rule:'Probar muchos modelos y contar uno solo también es un error.'},
- {id:'supuestos',n:'Supuestos',t:'cada método, con los suyos',w:'A',c:'check_model()',
+ {id:'assumptions',n:'Supuestos',t:'cada método, con los suyos',w:'A',c:'check_model()',
   is:'Todo modelo llega con la evidencia de que sirve para estos datos.',
   ex:'performance::check_model(m)',
   how:['Residuos y puntos influyentes en una regresión.','Riesgos proporcionales en un modelo de Cox.','Validación sin fuga de datos en uno predictivo.'],
   rule:'El supuesto que no se pudo revisar se declara como límite.'},
- {id:'sensibilidad',n:'Sensibilidad',t:'si cambia con otra alternativa',w:'A',
+ {id:'sensitivity',n:'Sensibilidad',t:'si cambia con otra alternativa',w:'A',
   is:'Se repite el análisis con otra opción razonable y se compara.',
   how:['Otra especificación o un método robusto.','Sin los casos más influyentes.'],
   rule:'Una conclusión firme sobrevive a un cambio razonable.'},
- {id:'cambia',n:'¿Cambia el método?',t:'cuando falla un supuesto',w:'P',gate:1,
+ {id:'switch',n:'¿Cambia el método?',t:'cuando falla un supuesto',w:'P',gate:1,
   is:'Pasar a otro modelo cambia lo que significa el resultado. El agente propone, muestra el efecto y espera.',
   how:['Qué supuesto falló y cuánto importa.','Qué alternativas hay y qué responde cada una.'],
   rule:'El método se elige por la pregunta, antes que por el resultado.'}]},
 
-{n:'Revisión',q:'Si se sostiene',i:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/>',out:'una conclusión tuya',nd:[
- {id:'comprobaciones',n:'Comprobaciones',t:'cuáles se cumplieron',w:'C',c:'corral audit',
+{n:'Revisión',q:'Si se sostiene',out:'una conclusión tuya',nd:[
+ {id:'checks',n:'Comprobaciones',t:'cuáles se cumplieron',w:'C',c:'corral audit',
   is:'Corral guarda cada <code>stopifnot()</code> y <code>assert</code> que corrió, con su resultado.',
   ex:'corral audit --checks',
   how:['La evidencia sale del registro, y puedes leerla sin pasar por el agente.'],
   rule:'Lo que el agente cuenta es su versión. El registro es lo que pasó.'},
- {id:'segundo',n:'Segundo agente',t:'lee el código sin ver el chat',w:'C',
+ {id:'second',n:'Segundo agente',t:'lee el código sin ver el chat',w:'C',
   is:'Cuando un turno hizo más que mirar los datos, otro agente revisa el código y tu pedido con el contexto limpio.',
   how:['Funciona solo, al final de cada turno. Se apaga con <code>corral config turn_review off</code>.','Lo que encuentra vuelve primero al agente.','En un proyecto <code>sensitive</code> esta revisión no corre.'],
   rule:'Quien hizo el filtro siempre lo ve bien.'},
- {id:'correcciones',n:'Correcciones',t:'el problema vuelve al análisis',w:'A',
+ {id:'fixes',n:'Correcciones',t:'el problema vuelve al análisis',w:'A',
   is:'El agente corrige lo que está mal, o explica por qué la decisión se mantiene.',
   how:['Las dudas se resuelven con una comprobación corta en la sesión.'],
   rule:'Cada reparo recibe un arreglo o una razón.'},
- {id:'resumen',n:'Resumen',t:'cada elección y sus límites',w:'A',
+ {id:'summary',n:'Resumen',t:'cada elección y sus límites',w:'A',
   is:'El agente cierra con lo que encontró, lo que eligió en el camino y lo que quedó sin comprobar.',
   how:['Qué supuestos revisó y qué vio.','Qué dijo la revisión y qué hizo con eso.'],
   rule:'Un resumen sin límites está incompleto.'},
- {id:'registro',n:'Registro',t:'lo que corrió sin preguntar',w:'P',c:'corral audit',
+ {id:'record',n:'Registro',t:'lo que corrió sin preguntar',w:'P',c:'corral audit',
   is:'Miras de una vez lo que pasó mientras trabajaba: archivos escritos, filas quitadas, modelos ajustados.',
   ex:'corral audit --noted\ncorral audit --summary',
   how:['Primero el código y los resultados, después el resumen.'],
   rule:'Revisar al final cuesta menos que aprobar cada línea.'},
- {id:'concluyes',n:'¿Qué concluyes?',t:'la respuesta es tuya',w:'P',gate:1,
+ {id:'conclusion',n:'¿Qué concluyes?',t:'la respuesta es tuya',w:'P',gate:1,
   is:'Comparas el resultado con lo que esperabas y decides qué se puede afirmar.',
   how:['Si aparece otra pregunta, vuelves al inicio.','Si el resultado va a salir, pasa a Entrega.'],
   rule:'El agente trae la evidencia. Por la conclusión respondes tú.'}]},
 
-{n:'Entrega',q:'Listo para salir',i:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',out:'un resultado aprobado',nd:[
+{n:'Entrega',q:'Listo para salir',out:'un resultado aprobado',nd:[
  {id:'script',n:'Script',t:'el análisis en un archivo',w:'A',c:'corral script',
   is:'Lo que funcionó en la consola pasa a un script que parte de los datos y termina en el resultado.',
   ex:'corral script --save analisis/ventas.R\ncorral audit --script --save',
   how:['El segundo comando arma el script con lo que corrieron los agentes, en orden.'],
   rule:'Si solo existe en la consola, todavía no está terminado.'},
- {id:'informe',n:'Informe',t:'texto, código y resultados',w:'A',c:'corral preview',
+ {id:'report',n:'Informe',t:'texto, código y resultados',w:'A',c:'corral preview',
   is:'Un documento de Quarto reúne la explicación y las cifras. Se ve en el navegador y se actualiza al guardar.',
   ex:'corral preview informe.qmd\ncorral render informe.qmd --to pdf',
   how:['El documento carga sus propios datos.','HTML, PDF o Word.'],
   rule:'Las cifras del texto salen del código.'},
- {id:'cero',n:'Desde cero',t:'todo de nuevo, en una copia',w:'C',c:'corral verify',
+ {id:'scratch',n:'Desde cero',t:'todo de nuevo, en una copia',w:'C',c:'corral verify',
   is:'Corral vuelve a correr el script en una copia del proyecto, con un R o Python recién abierto, y compara los archivos.',
   ex:'corral verify analisis/ventas.R',
   how:['Descubre lo que dependía de un objeto suelto, de un paso a mano o de una semilla que falta.'],
@@ -305,45 +481,59 @@ const ST=[
   ex:'corral review analisis/ventas.R',
   how:['Que un script se repita igual no dice que el filtro sea el correcto. De eso se ocupa esta revisión.'],
   rule:'Su veredicto es evidencia para tu decisión.'},
- {id:'sale',n:'¿Sale?',t:'una sola aprobación, con todo a la vista',w:'P',gate:1,c:'corral approve',
+ {id:'ship',n:'¿Sale?',t:'una sola aprobación, con todo a la vista',w:'P',gate:1,c:'corral approve',
   is:'Apruebas una vez, con lo que encontraron la repetición y la revisión.',
   ex:'corral approve analisis/ventas.R\ncorral approve --status',
   how:['Tu sí queda atado a los archivos del proyecto.','Si cambia el script, un dato o un resultado, la aprobación deja de valer.'],
   rule:'Antes de compartir, <code>corral approve --status</code> confirma que todo sigue igual.'}]}
-];
-const BASE=[['R y Python','la sesión viva'],['SQL en DuckDB','tablas grandes'],['Quarto','los informes'],['Mirador','gráficos y tablas'],['Tu agente','Claude Code, Codex, Gemini…'],['Corral','reglas, registro y revisión']];
+]}};
 
-/* ---- dibujo ---- */
-const ALL={},ORDER=[];
-const who=w=>[...w].map(k=>WHO[k][0]).join(' y ');
-const card=d=>`<button type="button" class="nd${d.gate?' gate':''}" data-id="${d.id}">${d.tag?`<span class="tag">${d.tag}</span>`:''}<b>${d.n}</b><span class="t">${d.t}</span>${d.c?`<code>${d.c}</code>`:''}<span class="who" role="img" aria-label="Actúa: ${who(d.w)}">${[...d.w].map(k=>WHO[k][1]).join('')}</span></button>`;
-$('#stages').innerHTML=ST.map((s,i)=>{
- s.nd.forEach(d=>{ALL[d.id]={...d,c:`var(--s${i+1})`,g:s.n};ORDER.push(d.id)});
- return `<section class="st" style="--c:var(--s${i+1})"><header>${svg(s.i)}<div><h2>${s.n}</h2><span>${s.q}</span></div></header>${s.nd.map((d,j)=>card(d)+(j<s.nd.length-1?`<div class="ar${j===s.nd.length-2?' last':''}"></div>`:'')).join('')}<div class="out"><p><small>Deja</small>${s.out}</p></div></section>`}).join('');
-$('#base').innerHTML=BASE.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
-$('#who').innerHTML=Object.values(WHO).map(x=>`<span>${x[1]}${x[0]}</span>`).join('');
+/* ---- drawing ---- */
+const $=s=>document.querySelector(s);
+const svg=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+let ALL,ORDER,L;
+const who=w=>[...w].map(k=>L.who[k]).join(L.and);
+const card=d=>`<button type="button" class="nd${d.gate?' gate':''}" data-id="${d.id}">${d.tag?`<span class="tag">${d.tag}</span>`:''}<b>${d.n}</b><span class="t">${d.t}</span>${d.c?`<code>${d.c}</code>`:''}<span class="who" role="img" aria-label="${L.by}: ${who(d.w)}">${[...d.w].map(k=>svg(WHO[k])).join('')}</span></button>`;
+function render(lang){
+ L=TEXT[lang];ALL={};ORDER=[];
+ document.documentElement.lang=lang;document.title=L.title;
+ document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=L[e.dataset.t]);
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('#lang').setAttribute('aria-label',L.pick);$('header img').alt=L.alt;
+ $('#stages').innerHTML=L.stages.map((s,i)=>{
+  s.nd.forEach(d=>{ALL[d.id]={...d,c:`var(--s${i+1})`,g:s.n};ORDER.push(d.id)});
+  return `<section class="st" style="--c:var(--s${i+1})"><header>${svg(ICONS[i])}<div><h2>${s.n}</h2><span>${s.q}</span></div></header>${s.nd.map((d,j)=>card(d)+(j<s.nd.length-1?`<div class="ar${j===s.nd.length-2?' last':''}"></div>`:'')).join('')}<div class="out"><p><small>${L.leaves}</small>${s.out}</p></div></section>`}).join('');
+ $('#base').innerHTML=L.base.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('');
+ $('#who').innerHTML=Object.keys(WHO).map(k=>`<span>${svg(WHO[k])}${L.who[k]}</span>`).join('');
+ loop();
+}
 
-/* ---- ficha ---- */
+/* ---- card details ---- */
 const dlg=$('#dlg');
 function open(id){
  const d=ALL[id],i=ORDER.indexOf(id),near=[ORDER[i-1],ORDER[i+1]];
  dlg.style.setProperty('--c',d.c);
- dlg.innerHTML=`<button type="button" class="x" aria-label="Cerrar">×</button><article><h2 id="dt">${d.n}</h2><p class="meta">${d.g} · Actúa: ${who(d.w).toLowerCase()}</p><p>${d.is}</p>${d.ex?`<pre>${d.ex.replace(/</g,'&lt;')}</pre>`:''}${d.how?`<h3>En detalle</h3><ul>${d.how.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="rule">${d.rule}</p><nav>${near.map((n,k)=>n?`<button type="button" class="btn" data-go="${n}">${k?ALL[n].n+' →':'← '+ALL[n].n}</button>`:'').join('')}</nav></article>`;
+ dlg.innerHTML=`<button type="button" class="x" aria-label="${L.close}">×</button><article><h2 id="dt">${d.n}</h2><p class="meta">${d.g} · ${L.by}: ${who(d.w)}</p><p>${d.is}</p>${d.ex?`<pre>${d.ex.replace(/</g,'&lt;')}</pre>`:''}<h3>${L.detail}</h3><ul>${d.how.map(x=>`<li>${x}</li>`).join('')}</ul><p class="rule">${d.rule}</p><nav>${near.map((n,k)=>n?`<button type="button" class="btn" data-go="${n}">${k?ALL[n].n+' →':'← '+ALL[n].n}</button>`:'').join('')}</nav></article>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
 $('#map').addEventListener('click',e=>{const b=e.target.closest('.nd');if(b)open(b.dataset.id)});
 dlg.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)open(g.dataset.go);else if(e.target===dlg||e.target.closest('.x'))dlg.close()});
 
-/* ---- vuelta de Correcciones a Modelo ---- */
+/* ---- the way back from Fixes to Model ---- */
 function loop(){
- const m=$('#map').getBoundingClientRect(),A=$('[data-id=correcciones]').getBoundingClientRect(),B=$('[data-id=modelo]').getBoundingClientRect(),s=$('#loop');
+ const m=$('#map').getBoundingClientRect(),A=$('[data-id=fixes]').getBoundingClientRect(),B=$('[data-id=model]').getBoundingClientRect(),s=$('#loop');
  if(A.left<=B.right||A.left-B.right>60){s.innerHTML='';return}
- const top=$('#map').scrollTop,ox=m.left+1,oy=m.top+1-top,x1=A.left-ox,y1=A.top+A.height/2-oy,x2=B.right-ox,y2=B.top+B.height/2-oy,x=(x1+x2)/2;
+ const ox=m.left+1,oy=m.top+1,x1=A.left-ox,y1=A.top+A.height/2-oy,x2=B.right-ox,y2=B.top+B.height/2-oy,x=(x1+x2)/2;
  s.innerHTML=`<path d="M${x1} ${y1}H${x}V${y2}H${x2+8}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><path d="M${x2+1} ${y2}l9-5v10z" fill="currentColor"/>`;
 }
-const ro=new ResizeObserver(loop);ro.observe($('#stages'));
-document.fonts?.ready.then(loop);
 
+/* ---- language: English unless the address says ?lang=es ---- */
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ const u=new URL(location);b.dataset.lang==='en'?u.searchParams.delete('lang'):u.searchParams.set('lang',b.dataset.lang);
+ history.replaceState(null,'',u);render(b.dataset.lang)});
+render(new URLSearchParams(location.search).get('lang')==='es'?'es':'en');
+new ResizeObserver(loop).observe($('#stages'));
+document.fonts?.ready.then(loop);
 }
 </script>
 </body>

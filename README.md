@@ -1,34 +1,36 @@
 # dsstack
 
-Mi stack de ciencia de datos: el recorrido de una pregunta hasta un resultado aprobado, con un agente de IA que hace el trabajo y una persona que decide.
+English · [Español](README.es.md)
 
-**Mapa interactivo: https://paulovillarroel.github.io/dsstack/**
+My data science stack: the path from a question to an approved result, with an AI agent that does the work and a person who decides.
 
-[![Mapa de dsstack: seis etapas unidas por flechas, de Pregunta a Entrega](dsstack.png)](https://paulovillarroel.github.io/dsstack/)
+**Interactive map: https://paulovillarroel.github.io/dsstack/**
 
-## Las seis etapas
+[![The dsstack map: six stages joined by arrows, from Question to Delivery](dsstack.png)](https://paulovillarroel.github.io/dsstack/)
 
-| Etapa | Qué pasa | Qué decide la persona |
+## The six stages
+
+| Stage | What happens | What the person decides |
 |---|---|---|
-| Pregunta | Qué quieres saber y qué esperas encontrar | ¿Cuánto control tiene el agente? |
-| Datos | Carga, primera mirada y comprobaciones de calidad | |
-| Exploración | Limpieza, cruces, gráficos y valores raros | ¿Quiénes entran? |
-| Análisis | Método, modelo, supuestos y sensibilidad | ¿Cambia el método? |
-| Revisión | Comprobaciones, un segundo agente y el registro | ¿Qué concluyes? |
-| Entrega | Script, informe y repetición desde cero | ¿Sale? |
+| Question | What you want to know and what you expect to find | How much control? |
+| Data | Loading, a first look and quality checks | |
+| Exploration | Cleaning, joins, plots and outliers | Who is in? |
+| Analysis | Method, model, assumptions and sensitivity | Change the method? |
+| Review | Checks, a second agent and the record | Your conclusion? |
+| Delivery | Script, report and a rerun from scratch | Does it go out? |
 
-En el mapa, cada tarjeta indica quién actúa (persona, agente o Corral) y abre una ficha con el detalle y un ejemplo.
+On the map, each card shows who acts (person, agent or Corral) and opens the details, most with an example.
 
-## Con qué se hace
+## What it is made with
 
-[Corral](https://corral-term.dev) es un entorno de ciencia de datos para la terminal. La persona y el agente comparten la misma sesión de R o Python, con SQL sobre DuckDB. Corral aplica las reglas, guarda el registro de lo que corrió y revisa antes de entregar.
+[Corral](https://corral-term.dev) is a data science environment for the terminal. The person and the agent share the same R or Python session, with SQL on DuckDB. Corral applies the rules, keeps the record of what ran and reviews the work before it goes out.
 
-El mapa usa comandos de Corral 0.4.12. La excepción es `corral decide`, marcado como «Próxima versión».
+The map uses commands from Corral 0.4.12. The exception is `corral decide`, labeled "Next version".
 
-## Uso local
+## Running it locally
 
-Es una sola página, sin instalación ni compilación. Descarga el repositorio y abre `index.html`. El contenido está en la constante `ST`, dentro del mismo archivo.
+It is a single page, with nothing to install or build. Download the repository and open `index.html`. The texts are in the `TEXT` constant of that file, in English and Spanish.
 
-## Créditos
+## Credits
 
-La idea de dibujar un stack como mapa viene de pstack, de [poteto](https://x.com/poteto), y del [mapa de pstack](https://erictechpro.github.io/super-board/pstack/) de Eric Tech.
+The idea of drawing a stack as a map comes from pstack, by [poteto](https://x.com/poteto), and from Eric Tech's [pstack map](https://erictechpro.github.io/super-board/pstack/).
