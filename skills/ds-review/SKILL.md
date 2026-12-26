@@ -32,7 +32,7 @@ If you can't start a subagent, reread the code against the list below, and say i
 
 ## A second route to the main figure
 
-Compute the figure people will quote in another way: SQL instead of dplyr, by hand for one group, from the raw file. If the two differ, find out why before going on.
+Compute the figure people will quote in another way, with far less work than the analysis took: one group or one period is enough, with another tool or by hand. If the two differ, find out why before going on.
 
 ## Answer each concern
 
