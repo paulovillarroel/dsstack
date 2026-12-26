@@ -69,7 +69,12 @@ What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## Does it help?
 
-In one of the three [test cases](evals/README.md), a lot: one hospital switches from minutes to hours and another stops reporting. There, Haiku 5.5 got 11 of 13 answers right with dsstack and 0 of 12 without it. In the other two it made no clear difference, and Sonnet 5.6 got them right on its own. The data, the questions and the limits of the test are in [`evals`](evals/README.md).
+It depends on the model. In eight [test cases](evals/README.md) with a known answer, seven of them with hidden errors:
+
+- **Sonnet 5.6 and Opus 5.6** got every case right with dsstack and without it. For questions like these they don't need it.
+- **Haiku 5.5** improved in the three cases used while writing the skills, from 6 of 20 answers right to 17 of 20. In five new cases it got 24 of 25 both ways.
+
+The test scores the numbers in short questions about small files. It doesn't measure the rest of the path: what the person decides, and a result that can be run again.
 
 ## With Corral or without it
 

@@ -69,7 +69,12 @@ Los cambios de cada versión están en el [changelog](CHANGELOG.md), en inglés.
 
 ## ¿Sirve de algo?
 
-En uno de los tres [casos de prueba](evals/README.md), mucho: un hospital pasa de minutos a horas y otro deja de reportar. Ahí Haiku 5.5 acertó 11 de 13 respuestas con dsstack y 0 de 12 sin él. En los otros dos no hubo una diferencia clara, y Sonnet 5.6 acertó por su cuenta. Los datos, las preguntas y los límites de la prueba están en [`evals`](evals/README.md) (en inglés).
+Depende del modelo. En ocho [casos de prueba](evals/README.md) (en inglés) con respuesta conocida, siete de ellos con errores escondidos:
+
+- **Sonnet 5.6 y Opus 5.6** acertaron todos los casos, con dsstack y sin él. Para preguntas como esas no lo necesitan.
+- **Haiku 5.5** mejoró en los tres casos que se usaron al escribir las skills, de 6 a 17 respuestas correctas de 20. En cinco casos nuevos acertó 24 de 25 de las dos maneras.
+
+La prueba puntúa las cifras de preguntas cortas sobre archivos pequeños. El resto del camino no se mide: lo que decide la persona y que el resultado se pueda volver a correr.
 
 ## Con Corral o sin él
 
