@@ -40,7 +40,7 @@ What each answer took, on average, in the five new cases:
 
 What they show, and what they don't:
 
-- **With Sonnet and Opus, dsstack changed no answer.** They got every case right without it, and with it they cost a little more.
+- **With Sonnet and Opus, dsstack changed no answer.** They ran seven of the eight cases and got them right every time without it. With it they cost a little more.
 - **With Haiku it helps in some cases.** In the first three, 17 of 20 right with it and 6 of 20 without. In the five new ones, 24 of 25 both ways. The gain is where a source changes over time: its unit, or which groups are there. The skills name those errors, and the first three cases helped write them.
 - The five new cases turned out to be easy for every model, so they can't tell whether dsstack would help with harder ones.
 - These are short questions about small files, answered in one go, and only the numbers are scored. Whether the person decides better, or the result can be run again, isn't measured here.

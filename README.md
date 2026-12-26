@@ -71,7 +71,7 @@ What changed in each version is in the [changelog](CHANGELOG.md).
 
 It depends on the model. In eight [test cases](evals/README.md) with a known answer, seven of them with hidden errors:
 
-- **Sonnet 5.6 and Opus 5.6** got every case right with dsstack and without it. For questions like these they don't need it.
+- **Sonnet 5.6 and Opus 5.6** ran seven of the eight and answered right every time, with dsstack and without it. For questions like these they don't need it.
 - **Haiku 5.5** improved in the three cases used while writing the skills, from 6 of 20 answers right to 17 of 20. In five new cases it got 24 of 25 both ways.
 
 The test scores the numbers in short questions about small files. It doesn't measure the rest of the path: what the person decides, and a result that can be run again.

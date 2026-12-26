@@ -71,7 +71,7 @@ Los cambios de cada versión están en el [changelog](CHANGELOG.md), en inglés.
 
 Depende del modelo. En ocho [casos de prueba](evals/README.md) (en inglés) con respuesta conocida, siete de ellos con errores escondidos:
 
-- **Sonnet 5.6 y Opus 5.6** acertaron todos los casos, con dsstack y sin él. Para preguntas como esas no lo necesitan.
+- **Sonnet 5.6 y Opus 5.6** corrieron siete de los ocho y acertaron siempre, con dsstack y sin él. Para preguntas como esas no lo necesitan.
 - **Haiku 5.5** mejoró en los tres casos que se usaron al escribir las skills, de 6 a 17 respuestas correctas de 20. En cinco casos nuevos acertó 24 de 25 de las dos maneras.
 
 La prueba puntúa las cifras de preguntas cortas sobre archivos pequeños. El resto del camino no se mide: lo que decide la persona y que el resultado se pueda volver a correr.
